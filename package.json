@@ -8,13 +8,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AmzurATG/AmzurBot.git",
-    "directory": "browserlog"
+    "url": "https://github.com/AmzurATG/AI-Tools-Library.git"
   },
   "bugs": {
-    "url": "https://github.com/AmzurATG/AmzurBot/issues"
+    "url": "https://github.com/AmzurATG/AI-Tools-Library/issues"
   },
-  "homepage": "https://github.com/AmzurATG/AmzurBot/tree/main/browserlog#readme",
+  "homepage": "https://github.com/AmzurATG/AI-Tools-Library/tree/browserlog#readme",
   "keywords": [
     "logging",
     "browser",
