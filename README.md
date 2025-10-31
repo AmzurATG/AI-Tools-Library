@@ -24,6 +24,13 @@ A powerful, flexible, and easy-to-use logging library built from scratch for Pyt
 - Circuit breaker and rate limiting
 - Batch processing and buffering
 
+🌐 **Browser Log Integration**
+- FastAPI endpoint for receiving browser logs
+- Structured log formatting with timestamp ordering
+- Stack trace parsing and pretty-printing
+- Automatic log file management
+- Real-time browser error tracking
+
 🛡️ **Exception Tracking**
 - Comprehensive exception capture and reporting
 - Sentry integration for error monitoring
@@ -117,6 +124,79 @@ logger = quick_setup(
 
 logger.info("Ready to go!")
 ```
+
+## Browser Log Integration
+
+### FastAPI Endpoint Setup
+
+AmzurLog includes a ready-to-use FastAPI endpoint for receiving logs from browser applications:
+
+```python
+from fastapi import FastAPI
+from amzurlog.browser_log_api import router as browser_log_router
+
+app = FastAPI()
+
+# Add the browser log endpoint
+app.include_router(browser_log_router)
+
+# The endpoint is now available at POST /api/logs/browser
+```
+
+### Browser-Side Integration
+
+Send logs from your browser application:
+
+```javascript
+// Send logs to the endpoint
+async function sendLogs(logs) {
+    await fetch('/api/logs/browser', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ logs })
+    });
+}
+
+// Example log format
+const browserLogs = [
+    {
+        timestamp: new Date().toISOString(),
+        level: 'ERROR',
+        message: 'JavaScript error occurred',
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        stackTrace: error.stack
+    }
+];
+
+sendLogs(browserLogs);
+```
+
+### Features
+
+- **Structured Format**: Logs are automatically formatted with timestamps first
+- **Stack Trace Parsing**: Stack traces are parsed and pretty-printed
+- **File Logging**: Logs are written to `browser_logs.log` with proper formatting
+- **UTF-8 Support**: Full Unicode support for international characters
+
+### Log File Output
+
+Browser logs are saved in a structured JSON format:
+
+```json
+{
+  "timestamp": "2025-10-31T10:30:45.123Z",
+  "level": "ERROR",
+  "message": "Uncaught TypeError",
+  "url": "https://example.com/app",
+  "stackTree": {
+    "function": "handleClick",
+    "file": "app.js",
+    "line": 42
+  }
+}
 
 ## Event Streaming
 
@@ -852,4 +932,9 @@ MIT License - see LICENSE file for details.
 
 ## Support
 
-For questions and support, please open an issue on the GitHub repository.
+For questions and support, please open an issue on the GitHub repository:
+https://github.com/AmzurATG/AI-Tools-Library/tree/amzurlog-library
+
+## Repository
+
+Source code: https://github.com/AmzurATG/AI-Tools-Library/tree/amzurlog-library

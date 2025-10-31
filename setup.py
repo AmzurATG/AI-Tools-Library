@@ -12,13 +12,13 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="amzurlog",
-    version="1.2.0",
+    version="1.3.0",
     author="AmzurATG",
     author_email="support@amzur.com",
-    description="A powerful, flexible, and easy-to-use logging library built from scratch",
+    description="A powerful, flexible, and easy-to-use logging library with browser log integration",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/AmzurATG/amzurlog",
+    url="https://github.com/AmzurATG/AI-Tools-Library/tree/amzurlog-library",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 5 - Production/Stable",
@@ -38,6 +38,8 @@ setup(
     install_requires=[
         # Core dependencies
         "typing-extensions>=3.7.4; python_version<'3.8'",
+        # FastAPI for browser log endpoint
+        "fastapi>=0.68.0,<1.0.0",
         # Streaming dependencies (ELK, Grafana, Kafka, Redis)
         "elasticsearch>=7.0.0,<10.0.0",
         "kafka-python>=2.0.0,<3.0.0",
@@ -91,10 +93,10 @@ setup(
             "amzurlog-test=amzurlog.test_amzurlog:main",
         ],
     },
-    keywords="logging logger structured json performance monitoring context",
+    keywords="logging logger structured json performance monitoring context browser fastapi",
     project_urls={
-        "Bug Reports": "https://github.com/AmzurATG/amzurlog/issues",
-        "Source": "https://github.com/AmzurATG/amzurlog",
-        "Documentation": "https://github.com/AmzurATG/amzurlog/blob/main/README.md",
+        "Bug Reports": "https://github.com/AmzurATG/AI-Tools-Library/issues",
+        "Source": "https://github.com/AmzurATG/AI-Tools-Library/tree/amzurlog-library",
+        "Documentation": "https://github.com/AmzurATG/AI-Tools-Library/blob/amzurlog-library/README.md",
     },
 )

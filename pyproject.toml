@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "amzurlog"
-version = "1.2.0"
-description = "A powerful, flexible, and easy-to-use logging library with streaming and exception tracking"
+version = "1.3.0"
+description = "A powerful, flexible, and easy-to-use logging library with streaming, exception tracking, and browser log integration"
 readme = "README.md"
 license = {file = "LICENSE"}
 authors = [
     {name = "AmzurATG", email = "support@amzur.com"},
 ]
-keywords = ["logging", "monitoring", "streaming", "exceptions", "elk", "grafana", "sentry"]
+keywords = ["logging", "monitoring", "streaming", "exceptions", "elk", "grafana", "sentry", "browser", "fastapi"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -32,6 +32,7 @@ classifiers = [
 requires-python = ">=3.7"
 dependencies = [
     "typing-extensions>=3.7.4; python_version<'3.8'",
+    "fastapi>=0.68.0,<1.0.0",
     "elasticsearch>=7.0.0,<10.0.0",
     "kafka-python>=2.0.0,<3.0.0",
     "redis>=4.0.0,<7.0.0", 
@@ -79,10 +80,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AmzurATG/amzurlog"
-Documentation = "https://github.com/AmzurATG/amzurlog/blob/main/README.md"
-Repository = "https://github.com/AmzurATG/amzurlog.git"
-"Bug Reports" = "https://github.com/AmzurATG/amzurlog/issues"
+Homepage = "https://github.com/AmzurATG/AI-Tools-Library/tree/amzurlog-library"
+Documentation = "https://github.com/AmzurATG/AI-Tools-Library/blob/amzurlog-library/README.md"
+Repository = "https://github.com/AmzurATG/AI-Tools-Library.git"
+"Bug Reports" = "https://github.com/AmzurATG/AI-Tools-Library/issues"
 
 [project.scripts]
 amzurlog-test = "amzurlog.test_amzurlog:main"
