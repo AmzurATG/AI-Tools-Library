@@ -1,0 +1,42 @@
+{
+  "name": "@devai/logger",
+  "version": "1.0.0",
+  "description": "Universal browser logging library for capturing console logs, errors, network requests, and sending them to a backend API with stack trace analysis.",
+  "main": "browserlog.js",
+  "types": "browserlog.d.ts",
+  "author": "AmzurATG",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmzurATG/AmzurBot.git",
+    "directory": "browserlog"
+  },
+  "bugs": {
+    "url": "https://github.com/AmzurATG/AmzurBot/issues"
+  },
+  "homepage": "https://github.com/AmzurATG/AmzurBot/tree/main/browserlog#readme",
+  "keywords": [
+    "logging",
+    "browser",
+    "error-tracking",
+    "monitoring",
+    "console",
+    "stack-trace",
+    "frontend",
+    "debugging",
+    "analytics",
+    "crash-reporting"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "browserlog.js",
+    "browserlog.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

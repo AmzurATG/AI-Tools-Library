@@ -1,0 +1,20 @@
+# Ignore development and test files
+node_modules/
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Ignore test and example files from npm package
+test/
+tests/
+*.test.js
+*.spec.js
+examples/
+
+# Ignore build artifacts
+dist/
+coverage/
+
+# Keep only essential files in npm package
+# (see package.json "files" field for included files)

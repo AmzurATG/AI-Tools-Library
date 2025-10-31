@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrowserLogger - Basic Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .log-area {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .log-entry {
+      font-family: monospace;
+      font-size: 12px;
+      margin: 5px 0;
+      padding: 5px;
+      background: white;
+      border-left: 3px solid #4CAF50;
+    }
+    .log-entry.error {
+      border-left-color: #f44336;
+    }
+  </style>
+</head>
+<body>
+  <h1>@devai/logger - Basic Example</h1>
+  
+  <p>This example demonstrates basic logging functionality. Click the buttons to trigger different log types.</p>
+
+  <div>
+    <button onclick="logInfo()">Log Info</button>
+    <button onclick="logWarning()">Log Warning</button>
+    <button onclick="logError()">Log Error</button>
+    <button onclick="throwError()">Throw Error</button>
+    <button onclick="triggerNetworkRequest()">Network Request</button>
+  </div>
+
+  <div class="log-area" id="logDisplay">
+    <p>Logs will appear here...</p>
+  </div>
+
+  <!-- Include the library -->
+  <script src="../browserlog.js"></script>
+
+  <script>
+    // Initialize the logger
+    const logger = new BrowserLogger({
+      endpoint: 'http://localhost:8000/api/logs/browser',
+      level: 'info',
+      metadata: {
+        userId: 'demo-user',
+        page: 'basic-example'
+      }
+    });
+
+    // Display logs locally for demo purposes
+    const logDisplay = document.getElementById('logDisplay');
+    const originalConsoleLog = console.log;
+    const originalConsoleError = console.error;
+    const originalConsoleWarn = console.warn;
+
+    function displayLog(message, level = 'info') {
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${level}`;
+      entry.textContent = `[${new Date().toLocaleTimeString()}] [${level.toUpperCase()}] ${message}`;
+      logDisplay.appendChild(entry);
+      logDisplay.scrollTop = logDisplay.scrollHeight;
+    }
+
+    // Demo functions
+    function logInfo() {
+      console.log('This is an informational message');
+      displayLog('This is an informational message', 'info');
+    }
+
+    function logWarning() {
+      console.warn('This is a warning message');
+      displayLog('This is a warning message', 'warn');
+    }
+
+    function logError() {
+      console.error('This is an error message');
+      displayLog('This is an error message', 'error');
+    }
+
+    function throwError() {
+      try {
+        throw new Error('Intentional error for demo');
+      } catch (e) {
+        console.error('Caught error:', e);
+        displayLog('Caught error: ' + e.message, 'error');
+      }
+    }
+
+    function triggerNetworkRequest() {
+      fetch('https://jsonplaceholder.typicode.com/users/1')
+        .then(res => res.json())
+        .then(data => {
+          console.log('Network request successful:', data.name);
+          displayLog('Network request successful: ' + data.name, 'info');
+        })
+        .catch(err => {
+          console.error('Network request failed:', err);
+          displayLog('Network request failed: ' + err.message, 'error');
+        });
+    }
+
+    // Initial log
+    console.log('BrowserLogger initialized');
+    displayLog('BrowserLogger initialized', 'info');
+  </script>
+</body>
+</html>
