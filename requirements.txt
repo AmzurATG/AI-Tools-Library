@@ -1,0 +1,13 @@
+# MCP SDK
+mcp>=1.0.0
+
+# API clients
+requests>=2.31.0
+docker>=7.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+jinja2>=3.1.2
+
+
