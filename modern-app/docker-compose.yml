@@ -9,9 +9,14 @@ services:
       - PYTHONUNBUFFERED=1
     networks:
       - app-network
+      - observability
     restart: unless-stopped
+    labels:
+      - "logging=promtail"
 
 networks:
   app-network:
     driver: bridge
+  observability:
+    external: true
 

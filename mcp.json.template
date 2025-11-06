@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+    "docker-mcp": {
+      "command": "${PYTHON_EXECUTABLE}",
+      "args": [
+        "${PROJECT_ROOT}/mcp-servers/docker-mcp/server.py"
+      ],
+      "env": {
+        "DOCKER_HOST": "tcp://localhost:2375"
+      }
+    },
+    "prometheus-mcp": {
+      "command": "${PYTHON_EXECUTABLE}",
+      "args": [
+        "${PROJECT_ROOT}/mcp-servers/prometheus-mcp/server.py"
+      ],
+      "env": {
+        "PROMETHEUS_URL": "http://localhost:9090"
+      }
+    },
+    "loki-mcp": {
+      "command": "${PYTHON_EXECUTABLE}",
+      "args": [
+        "${PROJECT_ROOT}/mcp-servers/loki-mcp/server.py"
+      ],
+      "env": {
+        "LOKI_URL": "http://localhost:3100"
+      }
+    },
+    "grafana-mcp": {
+      "command": "${PYTHON_EXECUTABLE}",
+      "args": [
+        "${PROJECT_ROOT}/mcp-servers/grafana-mcp/server.py"
+      ],
+      "env": {
+        "GRAFANA_URL": "http://localhost:3000",
+        "GRAFANA_USERNAME": "admin",
+        "GRAFANA_PASSWORD": "admin"
+      }
+    },
+    "devops-automation-mcp": {
+      "command": "${PYTHON_EXECUTABLE}",
+      "args": [
+        "${PROJECT_ROOT}/mcp-servers/devops-automation-mcp/server.py"
+      ],
+      "env": {
+        "DOCKER_HOST": "tcp://localhost:2375",
+        "PROMETHEUS_URL": "http://localhost:9090",
+        "GRAFANA_URL": "http://localhost:3000",
+        "GRAFANA_USERNAME": "admin",
+        "GRAFANA_PASSWORD": "admin",
+        "LOKI_URL": "http://localhost:3100"
+      }
+    }
+  }
+}
+
